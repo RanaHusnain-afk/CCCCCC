@@ -3,29 +3,26 @@ name: Static Website CI
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+
   pull_request:
-    branches:
-      - main
+    branches: [main]
 
 jobs:
   test:
-    name: Test Static Website
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout Code
         uses: actions/checkout@v5
 
-      - name: Check HTML
-        run: test -f index.html
-
-      - name: Check CSS
-        run: test -f style.css
-
-      - name: Check JavaScript
-        run: test -f script.js
+      - name: Check Project Files
+        run: |
+          ls -la
+          test -f index.html
+          test -f style.css
+          test -f script.js
+          test -f README.md
 
       - name: Success
-        run: echo "Website CI completed successfully!"
+        run: echo "All files found successfully!"
