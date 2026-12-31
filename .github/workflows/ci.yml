@@ -5,7 +5,6 @@ on:
   push:
     branches:
       - main
-
   pull_request:
     branches:
       - main
@@ -17,7 +16,7 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Check HTML
         run: test -f index.html
@@ -28,5 +27,5 @@ jobs:
       - name: Check JavaScript
         run: test -f script.js
 
-      - name: Success Message
-        run: echo "All website files checked successfully!"
+      - name: Success
+        run: echo "Website CI completed successfully!"
